@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026-11-16] - spec bump
+
+### Changed
+- `AWS_SPEC_VERSION` 269.0.0 -> **272.0.0**. `cfndsl` 1.9.5 is still the latest gem.
+
 ## [2026-11-10] - ci
 
 ### CI/CD
