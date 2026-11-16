@@ -62,6 +62,13 @@ RUN apk add --no-cache bash groff less python3 py3-pip git zip && \
     ! python3 -m pip --version 2>/dev/null && \
     adduser -D -u 1000 gocd
 
+# git CVE-2026-105437 (HIGH) is fixed in 2.56.1-r0, which only edge has; v3.24 is stuck on 2.54.1-r0.
+# Installed from v3.24 above so git's library deps stay on v3.24; take git alone from edge
+# (same sonames) and assert the version so it can't no-op.
+# Drop this once v3.24 ships >= 2.56.1-r0.
+RUN apk upgrade --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main git && \
+    test "$(apk version -t "$(apk info -e -v git | sed 's/^git-//')" 2.56.1-r0)" != "<"
+
 # Install gems and download spec as root (/usr/local/bundle is root-owned in ruby:3-alpine)
 RUN gem install cfndsl -v $CFNDSL_VERSION --no-document && \
     gem install aws-sdk --no-document
