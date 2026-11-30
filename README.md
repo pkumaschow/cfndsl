@@ -1,6 +1,13 @@
 # cfndsl docker image
 
-![Publish Docker](https://github.com/pkumaschow/cfndsl/workflows/Publish%20Docker/badge.svg)
+[![Publish Docker](https://github.com/pkumaschow/cfndsl/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/pkumaschow/cfndsl/actions/workflows/docker-publish.yml)
+[![Docker Pulls](https://img.shields.io/docker/pulls/pkumaschow/cfndsl)](https://hub.docker.com/r/pkumaschow/cfndsl)
+[![Image Version](https://img.shields.io/docker/v/pkumaschow/cfndsl?sort=semver&label=image)](https://hub.docker.com/r/pkumaschow/cfndsl/tags)
+[![Image Size](https://img.shields.io/docker/image-size/pkumaschow/cfndsl/latest?label=size)](https://hub.docker.com/r/pkumaschow/cfndsl/tags?name=latest)
+[![cfndsl gem](https://img.shields.io/gem/v/cfndsl?label=cfndsl%20upstream)](https://rubygems.org/gems/cfndsl)
+[![License](https://img.shields.io/github/license/pkumaschow/cfndsl)](LICENSE)
+[![Scanned with Trivy](https://img.shields.io/badge/scanned%20with-Trivy-1904DA)](https://trivy.dev)
+[![Scanned with Docker Scout](https://img.shields.io/badge/scanned%20with-Docker%20Scout-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/scout/)
 
 
 ## pull it
