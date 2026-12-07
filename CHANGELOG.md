@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026-12-07] - busybox from edge
+
+### Security
+- `busybox`, `busybox-binsh`, `ssl_client` 1.37.0-r32 -> **1.38.0-r9** from Alpine edge
+  (CVE-2026-140044, HIGH, failed `scout-cves` on master #1065). v3.24 has no fixed build yet;
+  the three share one origin and move together, and the build asserts >= 1.38.0-r9. Remove once
+  v3.24 ships it.
+
 ## [2026-12-07] - spec bump
 
 ### Changed

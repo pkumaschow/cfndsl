@@ -52,6 +52,13 @@ RUN apk add --no-cache --virtual .gem-build-deps build-base ruby-dev && \
 RUN apk upgrade --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main musl musl-utils && \
     test "$(apk version -t "$(apk info -e -v musl | sed 's/^musl-//')" 1.2.6-r6)" != "<"
 
+# busybox CVE-2026-140044 (HIGH) is fixed in 1.38.0-r9, which only edge has; v3.24 is stuck on 1.37.0-r32.
+# busybox, busybox-binsh and ssl_client share one origin and busybox-binsh pins busybox exactly,
+# so all three move together (musl from edge above satisfies their libc dep). Assert the version.
+# Drop this once v3.24 ships >= 1.38.0-r9.
+RUN apk upgrade --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main busybox busybox-binsh ssl_client && \
+    test "$(apk version -t "$(apk info -e -v busybox | sed 's/^busybox-//')" 1.38.0-r9)" != "<"
+
 # urllib3>=2.7.0 pinned to fix CVE-2026-44431, CVE-2026-44432 (pulled in as awscli dep)
 # py3-pip is removed once awscli is in: nothing needs pip at runtime, and it carries
 # CVE-2026-13346 (pip < 26.2.0) plus vendored msgpack/setuptools/urllib3 that 26.2's SBOM exposes.
