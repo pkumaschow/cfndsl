@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-08] - ci
+
+### CI/CD
+- `scout-cves` prints every fixable MEDIUM+ finding before the HIGH/CRITICAL gate, so mediums show
+  in the job log. The gate is unchanged. A fresh build on 2026-12-08 has no fixable MEDIUM+ (Trivy)
+  and passes the Scout gate.
+
 ## [2026-12-07] - busybox from edge
 
 ### Security
